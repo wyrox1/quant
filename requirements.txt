@@ -1,0 +1,45 @@
+# Core numerical and data stack
+numpy
+pandas
+polars
+scipy
+pyarrow
+duckdb
+SQLAlchemy
+
+# Quant data sources
+akshare
+tushare
+yfinance
+
+# Machine learning and statistics
+scikit-learn
+statsmodels
+numba
+joblib
+
+# Technical indicators and visualization
+ta
+matplotlib
+seaborn
+plotly
+
+# Research notebooks
+jupyterlab
+ipykernel
+
+# Project utilities
+fastapi
+pydantic
+python-dotenv
+PyYAML
+loguru
+requests
+aiohttp
+tqdm
+uvicorn
+
+# Development and testing
+pytest
+ruff
+black

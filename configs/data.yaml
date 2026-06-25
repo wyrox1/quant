@@ -1,0 +1,47 @@
+# Data configuration for the stage-2 data module.
+# Tests use mock frames; real providers are only used by manual scripts.
+
+data_source:
+  default: akshare
+  default_provider: akshare
+  supported_providers:
+    - akshare
+    - tushare
+  akshare:
+    enabled: true
+  tushare:
+    enabled: true
+    token_env: TUSHARE_TOKEN
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  feature_dir: data/features
+  daily_bar_dir: data/processed/daily_bars
+
+market:
+  asset_type: a_share
+  frequency: 1d
+  timezone: Asia/Shanghai
+  default_start_date: "2020-01-01"
+
+schema:
+  daily_bar_fields:
+    - symbol
+    - date
+    - open
+    - high
+    - low
+    - close
+    - volume
+    - amount
+    - source
+    - adj_factor
+    - paused
+    - limit_up
+    - limit_down
+
+data_quality:
+  max_abs_return: 0.25
+  max_calendar_gap_days: 10
+  report_output: reports/data_quality/report.md

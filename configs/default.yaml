@@ -1,0 +1,23 @@
+# Project-wide default configuration.
+# Paths are relative to the repository root unless an absolute path is supplied.
+data:
+  root_dir: data
+  raw_dir: data/raw
+  processed_dir: data/processed
+  # Cleaned single-stock daily bars, one parquet file per symbol.
+  daily_bar_dir: data/processed/daily_bars
+  # Cleaned index daily bars, one parquet file per index symbol.
+  index_bar_dir: data/processed/index_bars
+  # Local stock universe cache used by batch download and later strategy modules.
+  universe_file: data/processed/stock_universe.csv
+
+# Data provider defaults. AkShare is free and suitable for the first local MVP.
+data_source:
+  default: akshare
+  # qfq means forward-adjusted prices in AkShare's A-share daily bar interface.
+  adjustment: qfq
+
+# Date defaults for future scripts that do not receive an explicit range.
+market:
+  default_start_date: "2020-01-01"
+  default_end_date: null

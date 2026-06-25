@@ -1,0 +1,73 @@
+# Strategy configuration for reproducible swing and mid-low frequency experiments.
+
+strategy:
+  name: swing_multifactor_v0
+  frequency: weekly
+  benchmark: "000300.SH"
+
+universe:
+  market: a_share
+  exclude_st: true
+  min_listed_days: 120
+
+alpha:
+  factors:
+    - name: ma_20_position
+      provider: custom
+      weight: 0.25
+      direction: 1
+    - name: return_20
+      provider: custom
+      weight: 0.25
+      direction: 1
+    - name: volume_ratio_20
+      provider: custom
+      weight: 0.20
+      direction: 1
+    - name: volatility_20
+      provider: custom
+      weight: 0.15
+      direction: -1
+    - name: rsi_14
+      provider: custom
+      weight: 0.15
+      direction: 1
+
+  selection:
+    top_n: 3
+
+portfolio:
+  method: equal_weight
+  max_positions: 3
+  max_weight_per_position: 0.30
+  cash_buffer: 0.10
+
+risk:
+  max_weight_per_position: 0.30
+  stop_loss_pct: 0.08
+  market_filter:
+    enabled: false
+    index_symbol: "000300.SH"
+    ma_window: 60
+    risk_off_weight: 0.0
+
+backtest:
+  initial_cash: 1000000
+  commission_rate: 0.0003
+  slippage_rate: 0.0005
+  min_commission: 5.0
+  execution_price: next_open
+
+market_rules:
+  market: china_a
+  enforce_lot_size: false
+  lot_size: 100
+  skip_paused: true
+  skip_limit_up_buy: true
+  skip_limit_down_sell: true
+
+reports:
+  output_dir: reports/backtest/demo
+  export_csv: true
+  export_markdown: true
+  export_html: true

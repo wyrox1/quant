@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quant-system"
+version = "0.1.0"
+description = "A swing and mid-low frequency multi-factor quant research system."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "akshare",
+    "black",
+    "duckdb",
+    "fastapi",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "plotly",
+    "polars",
+    "pyarrow",
+    "pytest",
+    "PyYAML",
+    "ruff",
+    "scikit-learn",
+    "tushare",
+    "uvicorn",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "black"]
+
+[project.scripts]
+quant-system = "quant_system.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*.py" = ["E402"]
+"notebooks/*.ipynb" = ["E402"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
